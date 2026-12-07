@@ -51,6 +51,33 @@ const scenes = [
 
 const $ = id => document.getElementById(id);
 let current = 0, score = 50, answered = false;
+let soundEnabled = true;
+let audioContext = null;
+const sceneBackgrounds = ["aula", "campus", "campus", "cafeteria", "laboratorio", "aula", "laboratorio", "cafeteria", "campus", "explanada", "explanada", "auditorio"];
+function playEffect(kind="tap"){
+  if(!soundEnabled) return;
+  try{
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    audioContext = audioContext || new AudioCtx();
+    if(audioContext.state === "suspended") audioContext.resume();
+    const now = audioContext.currentTime;
+    const tones = kind === "choice" ? [523.25,659.25] : kind === "next" ? [392,523.25,659.25] : kind === "finish" ? [523.25,659.25,783.99,1046.5] : [440];
+    tones.forEach((hz,i)=>{
+      const osc=audioContext.createOscillator(); const gain=audioContext.createGain();
+      osc.type="square"; osc.frequency.setValueAtTime(hz,now+i*.085);
+      gain.gain.setValueAtTime(.0001,now+i*.085); gain.gain.exponentialRampToValueAtTime(.045,now+i*.085+.012); gain.gain.exponentialRampToValueAtTime(.0001,now+i*.085+.12);
+      osc.connect(gain); gain.connect(audioContext.destination); osc.start(now+i*.085); osc.stop(now+i*.085+.13);
+    });
+  }catch(e){ /* El juego sigue funcionando aunque el navegador bloquee audio. */ }
+}
+function toggleSound(){
+  soundEnabled=!soundEnabled;
+  const button=$("sound-toggle");
+  button.textContent=soundEnabled?"♫ SONIDO: ACTIVADO":"♫ SONIDO: DESACTIVADO";
+  button.setAttribute("aria-pressed",String(soundEnabled));
+  if(soundEnabled) playEffect("tap");
+}
 
 function showScreen(id){
   ["home-screen","how-screen","game-screen","ending-screen"].forEach(screen => $(screen).classList.toggle("hidden",screen!==id));
@@ -61,11 +88,14 @@ function updateScore(){
   $("score-fill").style.width = `${score}%`;
 }
 function startGame(){
+  playEffect("next");
   current=0;score=50;answered=false;showScreen("game-screen");renderScene();
 }
 function renderScene(){
   answered=false;
   const s=scenes[current];
+  $("scene-art").style.backgroundImage=`url(assets/${sceneBackgrounds[current]}.jpg)`;
+  $("scene-art").setAttribute("aria-label",`Escenario ilustrado: ${s.location.replace("📍 ","")}`);
   $("chapter-label").textContent=s.chapter;
   $("scene-count").textContent=`${String(current+1).padStart(2,"0")} / 12`;
   $("progress-fill").style.width=`${current/scenes.length*100}%`;
@@ -91,6 +121,7 @@ function renderScene(){
 }
 function choose(i){
   if(answered)return;
+  playEffect("choice");
   answered=true;
   const choice=scenes[current].choices[i];
   score=Math.max(0,Math.min(100,score+choice[2]));
@@ -102,6 +133,7 @@ function choose(i){
   updateScore();
 }
 function finishGame(){
+  playEffect("finish");
   $("progress-fill").style.width="100%";
   $("final-score").textContent=`${score} / 100`;
   $("final-fill").style.width=`${score}%`;
@@ -115,12 +147,13 @@ function finishGame(){
   $("lesson-text").textContent=result.lesson;
   showScreen("ending-screen");
 }
+$("sound-toggle").addEventListener("click",toggleSound);
 $("start-btn").addEventListener("click",startGame);
 $("how-btn").addEventListener("click",()=>showScreen("how-screen"));
 $("back-home").addEventListener("click",()=>showScreen("home-screen"));
 $("how-start").addEventListener("click",startGame);
 $("quit-btn").addEventListener("click",()=>{if(confirm("¿Quieres salir de la partida? Tu progreso actual se perderá."))showScreen("home-screen")});
-$("next-btn").addEventListener("click",()=>{current++;if(current>=scenes.length)finishGame();else renderScene()});
+$("next-btn").addEventListener("click",()=>{playEffect("next");current++;if(current>=scenes.length)finishGame();else renderScene()});
 $("replay-btn").addEventListener("click",startGame);
 $("home-btn").addEventListener("click",()=>showScreen("home-screen"));
 $("home-link").addEventListener("click",event=>{event.preventDefault();showScreen("home-screen")});

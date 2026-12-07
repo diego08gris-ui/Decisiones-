@@ -13,6 +13,7 @@
   <header class="topbar">
     <a class="brand" href="#" id="home-link" aria-label="Ir al inicio"><span class="brand-mark">D</span> DECISIONES<span class="brand-dot">.</span></a>
     <div class="top-meta"><span class="pixel-dot"></span> AVENTURA NARRATIVA <span class="top-divider">/</span> EDICIÓN UNIVERSITARIA</div>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">♫ SONIDO: ACTIVADO</button>
   </header>
 
   <main class="shell">
@@ -74,10 +75,8 @@
       <div class="score-track"><div id="score-fill"></div></div>
 
       <div class="game-layout">
-        <div class="scene-art" id="scene-art">
-          <div class="scene-sky"></div><div class="scene-stars">✦　·　✧　✦</div>
-          <div class="scene-building"><div class="scene-roof"></div><div class="scene-window-row"><i></i><i></i><i></i></div><div class="scene-window-row"><i></i><i></i><i></i></div></div>
-          <div class="scene-ground"></div><div class="scene-path"></div>
+        <div class="scene-art" id="scene-art" role="img" aria-label="Escenario pixel art de la Universidad Horizonte">
+          <div class="scene-overlay"></div><div class="scene-scene-label">UNIVERSIDAD HORIZONTE</div>
           <div class="scene-character char-a"><span id="char-a">👩🏻‍🔬</span><small id="char-a-name">VALERIA</small></div>
           <div class="scene-character char-b"><span id="char-b">👨🏽‍💻</span><small id="char-b-name">DIEGO</small></div>
           <div class="scene-character char-player"><span>🧑🏻‍🎓</span><small>TÚ</small></div>
