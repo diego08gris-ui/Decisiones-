@@ -1,114 +1,28 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17152c">
-  <meta name="description" content="DECISIONES: Más allá de las etiquetas. Una aventura narrativa sobre igualdad de género.">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a2c">
   <title>DECISIONES — Más allá de las etiquetas</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="scanlines" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="brand" href="#" id="home-link" aria-label="Ir al inicio"><span class="brand-mark">D</span> DECISIONES<span class="brand-dot">.</span></a>
-    <div class="top-meta"><span class="pixel-dot"></span> AVENTURA NARRATIVA <span class="top-divider">/</span> EDICIÓN UNIVERSITARIA</div>
-    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">♫ SONIDO: ACTIVADO</button>
-  </header>
-
   <main class="shell">
-    <section id="home-screen" class="screen home-screen">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="tiny-star">✦</span> UNA HISTORIA INTERACTIVA</p>
-          <h1>MÁS ALLÁ<br><span>DE LAS ETIQUETAS</span></h1>
-          <p class="hero-sub">Tus decisiones construyen el lugar donde estudias.</p>
-          <p class="intro">En la Universidad Horizonte, cada día trae una oportunidad para escuchar, cuestionar prejuicios y construir una comunidad donde todas las personas puedan participar.</p>
-          <button class="btn btn-primary" id="start-btn"><span>▶</span> COMENZAR PARTIDA</button>
-          <button class="btn btn-ghost" id="how-btn">¿CÓMO SE JUEGA?</button>
-          <div class="microcopy">3 CAPÍTULOS <b>·</b> 12 DECISIONES <b>·</b> 3 DESENLACES</div>
-        </div>
-        <div class="hero-art" aria-label="Ilustración pixel art de un campus universitario">
-          <div class="moon"></div><div class="stars">✦　·　✧　　✦<br>　·　✦　·　✧</div>
-          <div class="pixel-cloud cloud-one"></div><div class="pixel-cloud cloud-two"></div>
-          <div class="campus-building">
-            <div class="roof"></div><div class="building-sign">U. HORIZONTE</div>
-            <div class="building-windows"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="door"></div>
-          </div>
-          <div class="tree tree-left"><i></i></div><div class="tree tree-right"><i></i></div>
-          <div class="path"></div><div class="grass"></div>
-          <div class="pixel-person p-one"><span>👩🏻‍🔬</span><small>VALERIA</small></div>
-          <div class="pixel-person p-two"><span>👨🏽‍💻</span><small>DIEGO</small></div>
-          <div class="pixel-person p-three"><span>👩🏽</span><small>SOFÍA</small></div>
-          <div class="art-caption">UN CAMPUS · MUCHAS VOCES</div>
-        </div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">D</span><div><strong>DECISIONES</strong><small>MÁS ALLÁ DE LAS ETIQUETAS</small></div></div>
+      <div class="top-actions"><span class="chapter" id="chapterLabel">CAPÍTULO 1 · EL CAMPUS</span><button id="musicBtn" class="icon-btn" aria-label="Activar música">♫ Música: apagada</button></div>
+    </header>
+    <section class="game-frame">
+      <div class="canvas-wrap"><canvas id="game" width="960" height="600" aria-label="Videojuego DECISIONES"></canvas>
+        <div class="hud"><div class="hud-pill"><span class="dot"></span><span id="placeLabel">Explanada central</span></div><div class="hud-pill score">CONVIVENCIA <b id="score">0</b></div></div>
+        <div class="help" id="help">MOVER: WASD / FLECHAS&nbsp;&nbsp; · &nbsp;&nbsp;HABLAR: E / ESPACIO</div>
+        <div class="start-screen" id="startScreen"><div class="pixel-logo">DECISIONES</div><p class="eyebrow">UNA AVENTURA SOBRE IGUALDAD Y RESPETO</p><h1>Más allá de las etiquetas</h1><p>Explora el campus, escucha a otras personas y descubre cómo tus decisiones pueden transformar la convivencia.</p><button id="startBtn" class="primary">COMENZAR AVENTURA <span>▶</span></button><small>Usa WASD o las flechas para moverte · E para interactuar</small></div>
+        <div class="dialogue hidden" id="dialogue"><div class="speaker-row"><div class="portrait" id="portrait"></div><div><small>PERSONAJE</small><strong id="speaker">Compañera</strong></div><span class="dialog-count" id="dialogCount"></span></div><p id="dialogText"></p><div id="choices" class="choices"></div><div class="dialog-hint" id="dialogHint">E / ESPACIO · CONTINUAR</div></div>
+        <div class="toast hidden" id="toast"></div>
+        <div class="end-screen hidden" id="endScreen"><div class="pixel-logo">DECISIONES</div><p class="eyebrow">AVENTURA COMPLETADA</p><h2 id="endingTitle">Un campus para todas las personas</h2><p id="endingText"></p><div class="end-score">PUNTUACIÓN DE CONVIVENCIA <b id="finalScore">0</b></div><button id="restartBtn" class="primary">VOLVER A JUGAR ↻</button></div>
       </div>
-      <div class="feature-row">
-        <div class="feature"><span>01</span><b>ELIGE</b><small>Cada decisión cuenta.</small></div>
-        <div class="feature"><span>02</span><b>REFLEXIONA</b><small>Conoce sus consecuencias.</small></div>
-        <div class="feature"><span>03</span><b>TRANSFORMA</b><small>Imagina otras posibilidades.</small></div>
-      </div>
-      <footer class="site-footer"><span>DECISIONES © <span class="year"></span></span><span>UN JUEGO EDUCATIVO SOBRE IGUALDAD DE GÉNERO</span></footer>
     </section>
-
-    <section id="how-screen" class="screen hidden">
-      <button class="back-link" id="back-home">← VOLVER AL INICIO</button>
-      <p class="eyebrow">ANTES DE COMENZAR</p><h2 class="section-title">¿CÓMO SE JUEGA?</h2>
-      <div class="how-grid">
-        <article class="info-card"><span class="card-icon">🕹️</span><h3>LEE LA SITUACIÓN</h3><p>Conocerás escenas ficticias que pueden ocurrir en la vida universitaria.</p></article>
-        <article class="info-card"><span class="card-icon">💬</span><h3>TOMA UNA DECISIÓN</h3><p>Elige cómo actuar. Cada opción tendrá una consecuencia distinta.</p></article>
-        <article class="info-card"><span class="card-icon">✦</span><h3>OBSERVA EL RESULTADO</h3><p>Tu índice de convivencia cambiará según tus elecciones.</p></article>
-      </div>
-      <div class="notice"><b>RECUERDA:</b> no se trata de adivinar, sino de reflexionar. El índice es una mecánica del juego, no una evaluación real de tu persona.</div>
-      <button class="btn btn-primary" id="how-start">ENTENDIDO — JUGAR ▶</button>
-    </section>
-
-    <section id="game-screen" class="screen hidden">
-      <div class="game-head">
-        <button class="back-link" id="quit-btn">← SALIR</button>
-        <div class="chapter-name" id="chapter-label">CAPÍTULO 1</div>
-        <div class="scene-count" id="scene-count">01 / 12</div>
-      </div>
-      <div class="progress-track"><div id="progress-fill"></div></div>
-      <div class="score-line"><span>ÍNDICE DE CONVIVENCIA</span><strong id="score-value">50 / 100</strong></div>
-      <div class="score-track"><div id="score-fill"></div></div>
-
-      <div class="game-layout">
-        <div class="scene-art" id="scene-art" role="img" aria-label="Escenario pixel art de la Universidad Horizonte">
-          <div class="scene-overlay"></div><div class="scene-scene-label">UNIVERSIDAD HORIZONTE</div>
-          <div class="scene-character char-a"><span id="char-a">👩🏻‍🔬</span><small id="char-a-name">VALERIA</small></div>
-          <div class="scene-character char-b"><span id="char-b">👨🏽‍💻</span><small id="char-b-name">DIEGO</small></div>
-          <div class="scene-character char-player"><span>🧑🏻‍🎓</span><small>TÚ</small></div>
-          <div class="scene-location" id="location-label">📍 AULA DE INGENIERÍA</div>
-        </div>
-        <div class="story-panel">
-          <div class="scene-kicker">NUEVO EVENTO</div>
-          <h2 id="scene-title">Un equipo para el proyecto</h2>
-          <p id="story-text" class="story-text"></p>
-          <div class="decision-label">¿QUÉ DECIDES HACER?</div>
-          <div id="choices" class="choices"></div>
-          <div id="feedback" class="feedback hidden" aria-live="polite"></div>
-          <button id="next-btn" class="btn btn-primary next-btn hidden">CONTINUAR →</button>
-        </div>
-      </div>
-      <p class="game-footnote">UNIVERSIDAD HORIZONTE <span>·</span> UNA HISTORIA SOBRE IGUALDAD</p>
-    </section>
-
-    <section id="ending-screen" class="screen hidden">
-      <p class="eyebrow">FIN DE LA AVENTURA</p>
-      <div class="ending-icon" id="ending-icon">🏆</div>
-      <h2 class="section-title" id="ending-title">UNA COMUNIDAD QUE TRANSFORMA</h2>
-      <p class="ending-description" id="ending-description"></p>
-      <div class="result-card">
-        <div class="result-heading"><span>ÍNDICE FINAL DE CONVIVENCIA</span><b id="final-score">90 / 100</b></div>
-        <div class="score-track"><div id="final-fill"></div></div>
-        <h3>LO QUE TE LLEVAS</h3><p id="lesson-text"></p>
-      </div>
-      <div class="reflection"><b>REFLEXIÓN FINAL</b><p>La igualdad de género significa que todas las personas deben contar con los mismos derechos, oportunidades, respeto y posibilidades de participar, sin que los estereotipos limiten su desarrollo.</p></div>
-      <div class="ending-actions"><button class="btn btn-primary" id="replay-btn">↻ VOLVER A JUGAR</button><button class="btn btn-ghost" id="home-btn">IR AL INICIO</button></div>
-      <p class="disclaimer">Las situaciones son ficticias y tienen fines educativos. El videojuego invita a reflexionar y no sustituye los protocolos institucionales de atención.</p>
-    </section>
+    <footer><span>DECISIONES · Proyecto de Igualdad de Género</span><span>Una elección puede cambiar el ambiente.</span></footer>
   </main>
   <script src="game.js"></script>
 </body>

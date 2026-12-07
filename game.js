@@ -1,160 +1,60 @@
-const scenes = [
-{chapter:"CAPÍTULO 1 · EL PRIMER DÍA",location:"📍 AULA DE INGENIERÍA",title:"Un equipo para el proyecto",a:"👩🏻‍🔬",an:"VALERIA",b:"👨🏽‍💻",bn:"DIEGO",story:"La profesora pide formar equipos para diseñar un pequeño prototipo. Diego comenta: «Yo puedo encargarme de la parte técnica. Tal vez Valeria podría hacer la presentación, que es más sencilla». Valeria tiene experiencia programando, pero todavía no ha dicho nada.",choices:[
-["Proponer que las tareas se asignen según las habilidades e intereses de cada integrante.","Buena decisión: las capacidades no dependen del género. Valeria explica que tiene experiencia programando y el equipo distribuye las tareas de manera justa.",9],
-["Aceptar la propuesta sin preguntar a Valeria.","La decisión deja fuera la opinión de Valeria y refuerza una idea preconcebida sobre sus habilidades.",-7],
-["Preguntar a Valeria qué parte del proyecto le gustaría desarrollar.","Escuchar directamente a la persona es un buen comienzo. Valeria comenta sus intereses y el equipo puede organizarse mejor.",7]]},
-{chapter:"CAPÍTULO 1 · EL PRIMER DÍA",location:"📍 PASILLO DE LA FACULTAD",title:"Un comentario incómodo",a:"👩🏽",an:"SOFÍA",b:"👨🏽‍💻",bn:"DIEGO",story:"En el pasillo escuchas a un estudiante decir: «Las mujeres no suelen ser tan buenas para las ingenierías». Sofía, que acaba de escuchar el comentario, se queda callada. Diego te pregunta si realmente vale la pena responder.",choices:[
-["Explicar con respeto que las habilidades se desarrollan y no están determinadas por el género.","Tu intervención cuestiona el estereotipo sin atacar a la persona. Sofía se siente respaldada.",9],
-["Reír para evitar que la situación se vuelva incómoda.","La risa puede interpretarse como aprobación y hacer que el estereotipo continúe.",-8],
-["Preguntar a Sofía cómo se siente y ofrecerle apoyo.","Te acercas a Sofía y reconoces su experiencia. También puedes contribuir a cuestionar el comentario.",7]]},
-{chapter:"CAPÍTULO 1 · EL PRIMER DÍA",location:"📍 BIBLIOTECA",title:"La elección de representante",a:"👩🏽",an:"SOFÍA",b:"👩🏻‍🔬",bn:"VALERIA",story:"El grupo debe elegir a una persona representante. Alguien comenta que sería mejor elegir a un hombre porque «tendrá más autoridad». Sofía tiene experiencia organizando actividades y Valeria conoce muy bien el proyecto.",choices:[
-["Organizar una votación basada en propuestas y capacidades.","La elección se centra en méritos y participación, no en estereotipos.",9],
-["Elegir al hombre para evitar discusiones.","Evitar la conversación mantiene una barrera injustificada para las demás personas.",-8],
-["Invitar a todas las personas interesadas a presentar sus propuestas.","Abres la oportunidad de participar en condiciones más equitativas.",8]]},
-{chapter:"CAPÍTULO 1 · EL PRIMER DÍA",location:"📍 CAFETERÍA",title:"El trabajo invisible",a:"👨🏽‍💻",an:"DIEGO",b:"👩🏻‍🔬",bn:"VALERIA",story:"Al terminar una actividad, Valeria se da cuenta de que siempre le piden organizar los apuntes, limpiar el espacio y preparar las diapositivas, mientras otros compañeros reciben el reconocimiento por el trabajo técnico.",choices:[
-["Proponer que las responsabilidades roten y que se reconozca el trabajo de todos.","El equipo identifica las tareas invisibles y establece una distribución más justa.",9],
-["Decir que esas tareas no son importantes.","Las tareas de organización también requieren tiempo y esfuerzo. Restarles importancia invisibiliza el trabajo.",-7],
-["Preguntar cómo se pueden repartir mejor las responsabilidades.","El diálogo permite identificar una solución compartida.",7]]},
-{chapter:"CAPÍTULO 2 · EN EL LABORATORIO",location:"📍 LABORATORIO DE FÍSICA",title:"¿Quién maneja el equipo?",a:"👩🏻‍🔬",an:"VALERIA",b:"👨🏽‍💻",bn:"DIEGO",story:"El equipo debe utilizar un instrumento de medición. Un compañero se lo entrega automáticamente a Diego y le pide que realice el procedimiento. Valeria también ha estudiado cómo utilizarlo.",choices:[
-["Proponer que Valeria y Diego se turnen y que ambos puedan practicar.","La experiencia práctica debe estar disponible para todos. El equipo acuerda alternar el uso.",9],
-["Dejar que Diego lo utilice porque ya recibió el instrumento.","La costumbre no es una razón para limitar la participación de otra persona.",-7],
-["Preguntar quién tiene experiencia y quién quiere aprender a usarlo.","Considerar experiencia e interés ayuda a distribuir las oportunidades de aprendizaje.",8]]},
-{chapter:"CAPÍTULO 2 · EN EL LABORATORIO",location:"📍 SALÓN DE CLASES",title:"Una idea interrumpida",a:"👩🏽",an:"SOFÍA",b:"👨🏻‍🏫",bn:"PROFESOR",story:"Sofía está explicando una propuesta, pero otro estudiante la interrumpe varias veces y termina presentando una idea muy parecida como propia. El profesor todavía no se ha dado cuenta.",choices:[
-["Reconocer que Sofía presentó primero la propuesta y devolverle la palabra.","Reconoces su aportación y ayudas a que reciba el crédito correspondiente.",10],
-["No intervenir porque es un asunto entre compañeros.","El silencio puede permitir que la apropiación de ideas continúe sin cuestionarse.",-8],
-["Hablar con el equipo para establecer turnos y reconocer las aportaciones.","Propones una regla de participación que beneficia a todo el grupo.",8]]},
-{chapter:"CAPÍTULO 2 · EN EL LABORATORIO",location:"📍 ÁREA DE PROYECTOS",title:"Una oportunidad de liderazgo",a:"👩🏻‍🔬",an:"VALERIA",b:"👩🏽",bn:"SOFÍA",story:"Se abre una convocatoria para coordinar un proyecto. Una compañera duda en postularse porque ha escuchado que los puestos de liderazgo suelen ser para hombres y teme que no tomen en serio sus propuestas.",choices:[
-["Animarla a postularse y ofrecerle apoyo para presentar sus ideas.","El apoyo entre compañeros puede ayudar a que las oportunidades sean realmente accesibles.",8],
-["Decirle que mejor espere hasta tener más confianza.","La recomendación puede desanimarla sin evaluar sus capacidades reales.",-6],
-["Revisar con ella los requisitos y las herramientas de apoyo disponibles.","Le ayudas a tomar una decisión informada sin decidir por ella.",9]]},
-{chapter:"CAPÍTULO 2 · EN EL LABORATORIO",location:"📍 GRUPO DE MENSAJERÍA",title:"Un mensaje en el chat",a:"👨🏽‍💻",an:"DIEGO",b:"👩🏽",bn:"SOFÍA",story:"En el grupo de la clase alguien comparte un meme que ridiculiza a las mujeres en carreras científicas. Algunas personas reaccionan con risas. Sofía abandona el grupo durante un rato.",choices:[
-["Pedir que se eviten mensajes discriminatorios y explicar por qué.","Estableces un límite claro y promueves un espacio digital respetuoso.",9],
-["Compartir otro meme para que nadie se moleste contigo.","Sumarte a la burla contribuye a normalizar la discriminación.",-9],
-["Contactar a Sofía y preguntarle cómo está, además de abordar el problema del grupo.","Ofreces apoyo personal y reconoces que el problema necesita una respuesta colectiva.",8]]},
-{chapter:"CAPÍTULO 3 · UNA NUEVA COMUNIDAD",location:"📍 REUNIÓN ESTUDIANTIL",title:"Reglas para todos",a:"👩🏽",an:"SOFÍA",b:"👨🏽‍💻",bn:"DIEGO",story:"El grupo está organizando una actividad académica fuera del horario habitual. Algunas personas tienen responsabilidades familiares, trabajo u otras dificultades para asistir. La reunión se programa siempre a la misma hora sin consultar.",choices:[
-["Consultar la disponibilidad del grupo y buscar horarios accesibles.","Tomar en cuenta distintas circunstancias mejora la participación de toda la comunidad.",9],
-["Mantener el horario porque es el más cómodo para la mayoría.","Una decisión aparentemente neutral puede excluir a quienes tienen otras responsabilidades.",-7],
-["Ofrecer alternativas presenciales y digitales cuando sea posible.","Las alternativas pueden reducir barreras de participación.",8]]},
-{chapter:"CAPÍTULO 3 · UNA NUEVA COMUNIDAD",location:"📍 EXPLANADA UNIVERSITARIA",title:"Una experiencia compartida",a:"👩🏻‍🔬",an:"VALERIA",b:"👩🏽",bn:"SOFÍA",story:"Durante una conversación, Valeria comparte que en ocasiones siente que debe demostrar más que otros compañeros para que reconozcan sus conocimientos. Sofía comenta que ha vivido algo parecido.",choices:[
-["Escuchar sin minimizar sus experiencias y preguntar qué cambios ayudarían.","Reconoces sus experiencias y abres un diálogo constructivo.",9],
-["Decir que seguramente exageran porque todos reciben el mismo trato.","Negar experiencias ajenas impide comprender los problemas y buscar soluciones.",-9],
-["Proponer que el grupo establezca mecanismos para escuchar estas situaciones.","Transformas la conversación en una propuesta colectiva.",8]]},
-{chapter:"CAPÍTULO 3 · UNA NUEVA COMUNIDAD",location:"📍 ASAMBLEA ESTUDIANTIL",title:"Construir una propuesta",a:"👨🏽‍💻",an:"DIEGO",b:"👩🏽",bn:"SOFÍA",story:"La facultad pide propuestas para mejorar la convivencia. Tienen poco tiempo y el grupo debe elegir qué presentar. Hay ideas sobre mentorías, sensibilización, mecanismos de atención y participación equitativa.",choices:[
-["Combinar las propuestas y priorizar acciones realizables con participación estudiantil.","Una propuesta integral puede atender distintas necesidades y contar con mayor respaldo.",10],
-["Elegir la primera idea sin escuchar al resto.","La rapidez puede dejar fuera perspectivas valiosas.",-6],
-["Realizar una pequeña consulta y seleccionar acciones según sus resultados.","Consultar a la comunidad permite fundamentar mejor las prioridades.",9]]},
-{chapter:"CAPÍTULO 3 · UNA NUEVA COMUNIDAD",location:"📍 AUDITORIO UNIVERSITARIO",title:"El futuro de la universidad",a:"👩🏻‍🔬",an:"VALERIA",b:"👨🏽‍💻",bn:"DIEGO",story:"Llega el momento de presentar el proyecto final. El equipo tiene la oportunidad de hablar sobre igualdad de género frente a otros estudiantes. Valeria propone que no sea solo una presentación, sino el inicio de un compromiso universitario.",choices:[
-["Presentar resultados, escuchar opiniones y proponer compromisos verificables.","El equipo plantea acciones concretas y abre la puerta a darles seguimiento.",10],
-["Hacer una presentación rápida y olvidar el tema al terminar.","La sensibilización pierde fuerza si no se conecta con acciones posteriores.",-8],
-["Invitar a más estudiantes a colaborar en futuras actividades.","La participación colectiva puede dar continuidad a la iniciativa.",8]]}
+(() => {
+'use strict';
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+const $=id=>document.getElementById(id);
+const W=960,H=600,T=32,COLS=30,ROWS=19;
+const ui={start:$('startScreen'),dialog:$('dialogue'),end:$('endScreen'),speaker:$('speaker'),text:$('dialogText'),choices:$('choices'),portrait:$('portrait'),count:$('dialogCount'),score:$('score'),chapter:$('chapterLabel'),place:$('placeLabel'),music:$('musicBtn'),toast:$('toast')};
+const chapters=[
+ {name:'CAPÍTULO 1 · EL CAMPUS',place:'Explanada central',ground:'#477d63',accent:'#75a96d'},
+ {name:'CAPÍTULO 2 · VOCES Y ESPACIOS',place:'Aula y cafetería',ground:'#b58b55',accent:'#e2bb76'},
+ {name:'CAPÍTULO 3 · NUEVAS POSIBILIDADES',place:'Laboratorio y auditorio',ground:'#527b91',accent:'#86b6c4'}
 ];
-
-const $ = id => document.getElementById(id);
-let current = 0, score = 50, answered = false;
-let soundEnabled = true;
-let audioContext = null;
-const sceneBackgrounds = ["aula", "campus", "campus", "cafeteria", "laboratorio", "aula", "laboratorio", "cafeteria", "campus", "explanada", "explanada", "auditorio"];
-function playEffect(kind="tap"){
-  if(!soundEnabled) return;
-  try{
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if(!AudioCtx) return;
-    audioContext = audioContext || new AudioCtx();
-    if(audioContext.state === "suspended") audioContext.resume();
-    const now = audioContext.currentTime;
-    const tones = kind === "choice" ? [523.25,659.25] : kind === "next" ? [392,523.25,659.25] : kind === "finish" ? [523.25,659.25,783.99,1046.5] : [440];
-    tones.forEach((hz,i)=>{
-      const osc=audioContext.createOscillator(); const gain=audioContext.createGain();
-      osc.type="square"; osc.frequency.setValueAtTime(hz,now+i*.085);
-      gain.gain.setValueAtTime(.0001,now+i*.085); gain.gain.exponentialRampToValueAtTime(.045,now+i*.085+.012); gain.gain.exponentialRampToValueAtTime(.0001,now+i*.085+.12);
-      osc.connect(gain); gain.connect(audioContext.destination); osc.start(now+i*.085); osc.stop(now+i*.085+.13);
-    });
-  }catch(e){ /* El juego sigue funcionando aunque el navegador bloquee audio. */ }
+const situations=[
+ {chapter:0,name:'Valeria',role:'Compañera',text:'En el equipo de ciencias, alguien propone que los chicos armen el proyecto y las chicas decoren. ¿Qué podrías decir?',a:'Las tareas se reparten según las habilidades y lo que cada quien quiera aprender.',b:'Es mejor dejarlo así; siempre se ha organizado de esa manera.',good:1,why:'Las capacidades no dependen del género. Repartir tareas con acuerdos permite que todas las personas participen.'},
+ {chapter:0,name:'Mateo',role:'Compañero',text:'Un compañero se burla de otro porque eligió participar en danza. ¿Cómo reaccionas?',a:'Me río para no quedar fuera del grupo.',b:'Le digo que sus gustos merecen respeto y que no hay actividades exclusivas de un género.',good:2,why:'Los intereses y talentos son personales. Respetarlos ayuda a crear un ambiente libre de prejuicios.'},
+ {chapter:0,name:'Alex',role:'Estudiante',text:'En una conversación, alguien interrumpe repetidamente a una compañera. ¿Qué haces?',a:'Propongo escucharla y darle espacio para terminar su idea.',b:'No intervengo; seguramente puede defenderse sin apoyo.',good:1,why:'Escuchar y distribuir la palabra de forma equitativa ayuda a que todas las voces sean tomadas en cuenta.'},
+ {chapter:0,name:'Sofía',role:'Compañera',text:'Ves un cartel que dice que cierta carrera “es para hombres”. ¿Qué respuesta sería más justa?',a:'Lo dejo; es solo una frase.',b:'Cuestiono el estereotipo: cualquier persona puede estudiar esa carrera.',good:2,why:'Las decisiones académicas deben basarse en intereses y oportunidades, no en estereotipos.'},
+ {chapter:1,name:'Diego',role:'Compañero',text:'En el salón eligen a un hombre como líder automáticamente, aunque otra compañera tiene experiencia. ¿Qué propones?',a:'Elegir con base en capacidades, propuestas y acuerdo del equipo.',b:'Mantener la elección porque así se acostumbra.',good:1,why:'El liderazgo no pertenece a un género. Los criterios transparentes favorecen la igualdad.'},
+ {chapter:1,name:'Camila',role:'Estudiante',text:'Una amiga te cuenta que recibe comentarios incómodos sobre su apariencia. ¿Cómo la apoyas?',a:'Le digo que no exagere, que son bromas.',b:'La escucho, tomo en serio lo que siente y pregunto cómo puedo apoyarla.',good:2,why:'Escuchar sin minimizar y respetar lo que la persona necesita es una forma de apoyo.'},
+ {chapter:1,name:'Emilio',role:'Compañero',text:'En un trabajo, alguien asume que una compañera debe tomar notas porque “es más ordenada”.',a:'Sugiero rotar las tareas para que sean justas y todos practiquen.',b:'Acepto la asignación porque parece una tarea pequeña.',good:1,why:'Las responsabilidades deben distribuirse de manera equitativa, sin asignarlas por prejuicios.'},
+ {chapter:1,name:'Renata',role:'Compañera',text:'Un grupo comparte un meme que ridiculiza a las mujeres en ingeniería. ¿Qué haces?',a:'Lo comparto para seguir la conversación.',b:'No lo difundo y explico por qué ese contenido reproduce prejuicios.',good:2,why:'No amplificar mensajes discriminatorios y cuestionarlos ayuda a cambiar las normas del grupo.'},
+ {chapter:2,name:'Iván',role:'Compañero',text:'En el laboratorio, una estudiante propone una solución y nadie la escucha. ¿Qué haces?',a:'Retomo su propuesta y doy crédito a quien la planteó.',b:'Presento la idea como si fuera mía para que la acepten.',good:1,why:'Reconocer las aportaciones de cada persona es esencial para una colaboración justa.'},
+ {chapter:2,name:'Mar',role:'Estudiante',text:'Alguien dice que los hombres no deben expresar tristeza o pedir ayuda. ¿Qué responderías?',a:'Es verdad: deben resolver todo solos.',b:'Todas las personas pueden expresar emociones y pedir apoyo.',good:2,why:'Los estereotipos también limitan a los hombres. La expresión emocional no tiene género.'},
+ {chapter:2,name:'Noa',role:'Compañere',text:'Organizan una actividad y el lugar no es accesible para todas las personas del grupo. ¿Qué sugieres?',a:'Buscar un espacio accesible y preguntar qué ajustes se necesitan.',b:'Seguir con el plan; cambiarlo sería complicado.',good:1,why:'La inclusión requiere identificar barreras y realizar ajustes para que todas las personas participen.'},
+ {chapter:2,name:'Valeria',role:'Compañera',text:'Después de estas situaciones, ¿qué acción concreta puedes llevar a tu vida universitaria?',a:'Cuestionar prejuicios, escuchar y promover acuerdos justos en mis espacios.',b:'Pensar que la igualdad es responsabilidad de alguien más.',good:1,why:'La igualdad se construye con acciones cotidianas: escuchar, respetar, participar y actuar ante la discriminación.'}
+];
+let player={x:480,y:420,dir:0,step:0},keys={},started=false,dialogIndex=-1,score=0,answered=false,musicOn=false,audio=null,musicTimer=null,musicStep=0,scene=0,last=0,toastTimer=null;
+const npcSpots=[{x:350,y:320},{x:620,y:390},{x:500,y:220},{x:735,y:300},{x:300,y:270},{x:650,y:310},{x:450,y:410},{x:760,y:390},{x:350,y:330},{x:650,y:260},{x:500,y:420},{x:740,y:320}];
+function mapScene(){scene=Math.min(2,Math.floor(Math.max(0,dialogIndex+1)/4));ui.chapter.textContent=chapters[scene].name;ui.place.textContent=chapters[scene].place;}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
+function tile(x,y,c1,c2){rect(x,y,T,T,c1);rect(x+2,y+2,3,3,c2);rect(x+22,y+20,4,3,c2);}
+function drawTree(x,y){rect(x+10,y+22,12,17,'#76513a');rect(x+3,y+8,27,22,'#285c4d');rect(x+7,y+2,20,25,'#34785b');rect(x+12,y+7,5,5,'#65a76a');rect(x+23,y+15,4,4,'#65a76a');}
+function drawBench(x,y){rect(x,y+5,48,9,'#704b35');rect(x+3,y+2,42,5,'#b47a4b');rect(x+5,y+14,5,10,'#4c382e');rect(x+38,y+14,5,10,'#4c382e');}
+function drawMap(){const c=chapters[scene];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){let px=x*T,py=y*T;let base=c.ground;if(scene===1&&((x>4&&x<25&&y>3&&y<15)))base='#c6a36b';if(scene===2&&((x>3&&x<26&&y>3&&y<15)))base='#7194a0';tile(px,py,base,scene===0?'#5a936d':scene===1?'#d6b77d':'#89aab3');}
+// Border walls and scene-specific structures
+for(let x=0;x<COLS;x++){rect(x*T,0,T,18,'#25384a');rect(x*T,H-18,T,18,'#25384a');}for(let y=0;y<ROWS;y++){rect(0,y*T,18,T,'#25384a');rect(W-18,y*T,18,T,'#25384a');}
+if(scene===0){for(let x=2;x<28;x++){rect(x*T,7*T,32,64,'#c8b58d');rect(x*T,7*T,32,4,'#e8d8b4');}for(let x=2;x<28;x+=2){rect(x*T+3,7*T+12,25,43,'#d9c8a4');}drawTree(70,85);drawTree(820,90);drawTree(80,430);drawTree(825,430);drawBench(260,440);drawBench(645,440);rect(430,75,100,42,'#a7c5b0');rect(440,83,80,26,'#d7e7d9');rect(455,89,50,13,'#487b70');}
+if(scene===1){rect(115,95,730,405,'#8c6947');rect(130,110,700,380,'#d5bb87');rect(150,125,660,350,'#d9c69b');for(let x=190;x<790;x+=150){rect(x,150,90,55,'#4f6e77');rect(x+6,156,78,42,'#91c1c6');rect(x+30,207,8,20,'#76563b');}for(let x=190;x<740;x+=130)for(let y=280;y<420;y+=75){rect(x,y,80,10,'#9b6844');rect(x+8,y+12,12,20,'#5b4a3a');rect(x+60,y+12,12,20,'#5b4a3a');}rect(410,112,140,20,'#3d5664');rect(430,116,100,12,'#8fc7c2');}
+if(scene===2){rect(105,85,750,430,'#385d70');rect(125,105,710,390,'#d0d9d2');for(let x=160;x<800;x+=160){rect(x,130,90,65,'#537b89');rect(x+6,136,78,53,'#a8d2d0');}for(let x=180;x<760;x+=140){rect(x,280,90,55,'#4d7180');rect(x+8,288,74,39,'#c6d7d2');rect(x+30,340,30,8,'#8b9b91');}rect(380,390,200,60,'#668a8b');rect(400,405,160,28,'#c4d4c7');rect(430,412,100,14,'#5b8e85');}
+// decorative paths
+if(scene===0){for(let y=0;y<ROWS;y++)for(let x=13;x<17;x++)tile(x*T,y*T,'#b8a987','#d7c9a9');}
 }
-function toggleSound(){
-  soundEnabled=!soundEnabled;
-  const button=$("sound-toggle");
-  button.textContent=soundEnabled?"♫ SONIDO: ACTIVADO":"♫ SONIDO: DESACTIVADO";
-  button.setAttribute("aria-pressed",String(soundEnabled));
-  if(soundEnabled) playEffect("tap");
-}
-
-function showScreen(id){
-  ["home-screen","how-screen","game-screen","ending-screen"].forEach(screen => $(screen).classList.toggle("hidden",screen!==id));
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-function updateScore(){
-  $("score-value").textContent = `${score} / 100`;
-  $("score-fill").style.width = `${score}%`;
-}
-function startGame(){
-  playEffect("next");
-  current=0;score=50;answered=false;showScreen("game-screen");renderScene();
-}
-function renderScene(){
-  answered=false;
-  const s=scenes[current];
-  $("scene-art").style.backgroundImage=`url(assets/${sceneBackgrounds[current]}.jpg)`;
-  $("scene-art").setAttribute("aria-label",`Escenario ilustrado: ${s.location.replace("📍 ","")}`);
-  $("chapter-label").textContent=s.chapter;
-  $("scene-count").textContent=`${String(current+1).padStart(2,"0")} / 12`;
-  $("progress-fill").style.width=`${current/scenes.length*100}%`;
-  $("location-label").textContent=s.location;
-  $("scene-title").textContent=s.title;
-  $("story-text").textContent=s.story;
-  $("char-a").textContent=s.a;$("char-a-name").textContent=s.an;
-  $("char-b").textContent=s.b;$("char-b-name").textContent=s.bn;
-  $("feedback").classList.add("hidden");
-  $("next-btn").classList.add("hidden");
-  $("choices").innerHTML="";
-  s.choices.forEach((choice,i)=>{
-    const button=document.createElement("button");
-    button.className="choice";
-    const number=document.createElement("span");
-    number.className="choice-number";
-    number.textContent=`0${i+1}`;
-    button.append(number,document.createTextNode(" "+choice[0]));
-    button.addEventListener("click",()=>choose(i));
-    $("choices").appendChild(button);
-  });
-  updateScore();
-}
-function choose(i){
-  if(answered)return;
-  playEffect("choice");
-  answered=true;
-  const choice=scenes[current].choices[i];
-  score=Math.max(0,Math.min(100,score+choice[2]));
-  [...$("choices").children].forEach(button=>button.disabled=true);
-  $("feedback").textContent="▸ CONSECUENCIA: "+choice[1];
-  $("feedback").classList.remove("hidden");
-  $("next-btn").textContent=current===scenes.length-1?"VER DESENLACE →":"CONTINUAR →";
-  $("next-btn").classList.remove("hidden");
-  updateScore();
-}
-function finishGame(){
-  playEffect("finish");
-  $("progress-fill").style.width="100%";
-  $("final-score").textContent=`${score} / 100`;
-  $("final-fill").style.width=`${score}%`;
-  let result;
-  if(score>=85)result={icon:"🏆",title:"UNA COMUNIDAD QUE TRANSFORMA",description:"Tus decisiones ayudaron a construir un entorno donde se escuchan las voces, se reconocen las capacidades y se buscan oportunidades más justas.",lesson:"La igualdad se construye con acciones cotidianas, participación, escucha y compromiso colectivo. Puedes ayudar a que otras personas también participen."};
-  else if(score>=60)result={icon:"🌱",title:"UN CAMINO DE APRENDIZAJE",description:"Reconociste varias situaciones importantes y promoviste cambios. También hubo decisiones que muestran que todavía existen hábitos que vale la pena cuestionar.",lesson:"Aprender implica reconocer errores, escuchar otras perspectivas y cambiar nuestras acciones cuando descubrimos que pueden excluir a alguien."};
-  else result={icon:"📖",title:"LA HISTORIA CONTINÚA",description:"Algunas decisiones mantuvieron barreras y estereotipos. Sin embargo, esta experiencia permite reconocerlos y pensar cómo actuar de otra manera.",lesson:"Los prejuicios pueden aparecer incluso sin intención. Cuestionarlos, informarse y escuchar a otras personas son pasos importantes para construir igualdad."};
-  $("ending-icon").textContent=result.icon;
-  $("ending-title").textContent=result.title;
-  $("ending-description").textContent=result.description;
-  $("lesson-text").textContent=result.lesson;
-  showScreen("ending-screen");
-}
-$("sound-toggle").addEventListener("click",toggleSound);
-$("start-btn").addEventListener("click",startGame);
-$("how-btn").addEventListener("click",()=>showScreen("how-screen"));
-$("back-home").addEventListener("click",()=>showScreen("home-screen"));
-$("how-start").addEventListener("click",startGame);
-$("quit-btn").addEventListener("click",()=>{if(confirm("¿Quieres salir de la partida? Tu progreso actual se perderá."))showScreen("home-screen")});
-$("next-btn").addEventListener("click",()=>{playEffect("next");current++;if(current>=scenes.length)finishGame();else renderScene()});
-$("replay-btn").addEventListener("click",startGame);
-$("home-btn").addEventListener("click",()=>showScreen("home-screen"));
-$("home-link").addEventListener("click",event=>{event.preventDefault();showScreen("home-screen")});
-document.querySelectorAll(".year").forEach(el=>el.textContent=new Date().getFullYear());
+function drawCharacter(x,y,color,hair,shirt,dir=0,step=0,isPlayer=false){ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.fillStyle='#17202b66';ctx.fillRect(-11,10,22,7);let leg=step%2?2:0;rect(-7,4,6,8,'#29354b');rect(2,4,6,8,'#29354b');if(leg){rect(-7,5,6,6,'#29354b');rect(2,3,6,8,'#29354b');}rect(-8,-7,16,14,shirt);rect(-11,-5,4,10,color);rect(7,-5,4,10,color);rect(-7,-18,14,13,color);rect(-8,-19,16,4,hair);rect(-9,-15,4,8,hair);rect(5,-15,4,8,hair);rect(-4,-13,2,2,'#182437');rect(3,-13,2,2,'#182437');rect(-4,-3,8,2,'#e8b18c');if(isPlayer){rect(-3,-8,6,2,'#f7d77d');}ctx.restore();}
+function activeNpc(){return situations[dialogIndex+1]||null;}
+function draw(){drawMap();const target=Math.min(11,Math.max(0,dialogIndex+1));const spot=npcSpots[target];if(dialogIndex<11){drawCharacter(spot.x,spot.y,'#e9b58e',target%2?'#47334b':'#302b42',target%2?'#c56f77':'#4d8c9a',0,0,false);rect(spot.x-4,spot.y-37,8,8,'#ffe18a');}drawCharacter(player.x,player.y,'#e5b28d','#342a35','#477ec1',player.dir,player.step,true);if(!ui.dialog.classList.contains('hidden')){rect(spot.x-15,spot.y-43,30,3,'#e8d9a5');} }
+function showToast(t){ui.toast.textContent=t;ui.toast.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>ui.toast.classList.add('hidden'),2200);}
+function move(){if(!started||dialogIndex>=11||!ui.dialog.classList.contains('hidden'))return;let dx=0,dy=0;if(keys.ArrowLeft||keys.a)dx=-1;if(keys.ArrowRight||keys.d)dx=1;if(keys.ArrowUp||keys.w)dy=-1;if(keys.ArrowDown||keys.s)dy=1;if(dx||dy){let speed=2.3;if(dx&&dy){dx*=.707;dy*=.707;}player.x=Math.max(38,Math.min(922,player.x+dx*speed));player.y=Math.max(45,Math.min(555,player.y+dy*speed));player.dir=dx<0?1:dx>0?2:dy<0?3:0;player.step++;}}
+function openDialog(){if(!started||!ui.dialog.classList.contains('hidden'))return;let i=dialogIndex+1;if(i>=12)return;let spot=npcSpots[i],dist=Math.hypot(player.x-spot.x,player.y-spot.y);if(dist>95){showToast('Acércate al personaje para conversar.');return;}dialogIndex=i;mapScene();const s=situations[i];ui.speaker.textContent=s.name;ui.text.textContent=s.text;ui.count.textContent=`SITUACIÓN ${i+1} / 12`;ui.portrait.style.background=`linear-gradient(135deg,${i%2?'#a66a75':'#4e8492'},#263b58)`;ui.choices.innerHTML='';[{label:s.a,value:1},{label:s.b,value:2}].forEach((o,n)=>{let b=document.createElement('button');b.className='choice';b.innerHTML=`<span>${n+1}.</span>${o.label}`;b.addEventListener('click',()=>choose(o.value));ui.choices.appendChild(b);});ui.dialog.classList.remove('hidden');}
+function choose(v){if(answered)return;answered=true;const s=situations[dialogIndex];let good=v===s.good;score+=good?10:0;ui.score.textContent=score;ui.text.textContent=(good?'¡Buena decisión! ':'Reflexionemos. ')+s.why;ui.choices.innerHTML='';let b=document.createElement('button');b.className='choice';b.style.gridColumn='1/-1';b.textContent=dialogIndex===11?'Ver resultado final':'Continuar ▶';b.addEventListener('click',next);ui.choices.appendChild(b);ui.dialogHint.textContent='PRESIONA E / ESPACIO';tone(good?660:260,.12);}
+function next(){answered=false;ui.dialog.classList.add('hidden');if(dialogIndex>=11){finish();return;}const nextScene=Math.floor((dialogIndex+1)/4);if(nextScene!==scene){scene=nextScene;player.x=480;player.y=450;mapScene();showToast('Nuevo espacio: '+chapters[scene].place);}else{let spot=npcSpots[Math.min(11,dialogIndex+1)];player.x=Math.max(50,spot.x-70);player.y=spot.y+40;}if(dialogIndex===3||dialogIndex===7)showToast('Capítulo completado. ¡Sigue explorando!');}
+function finish(){ui.end.classList.remove('hidden');$('finalScore').textContent=score+'/120';let title=score>=100?'¡Una comunidad que transforma!':score>=70?'Cada decisión cuenta':'El cambio comienza al reflexionar';$('endingTitle').textContent=title;$('endingText').textContent=score>=100?'Tus decisiones reflejan empatía, respeto y compromiso con la igualdad. Puedes ayudar a construir espacios donde todas las personas tengan las mismas oportunidades.':score>=70?'Reconociste muchas formas de promover la igualdad. Sigue cuestionando los prejuicios y convirtiendo tus ideas en acciones cotidianas.':'La igualdad se aprende y se practica. Reflexionar sobre los estereotipos y escuchar otras experiencias es un buen primer paso.';}
+function reset(){dialogIndex=-1;score=0;scene=0;player={x:480,y:420,dir:0,step:0};ui.score.textContent='0';ui.end.classList.add('hidden');ui.dialog.classList.add('hidden');ui.start.classList.remove('hidden');ui.chapter.textContent=chapters[0].name;ui.place.textContent=chapters[0].place;}
+// Original chiptune generated with Web Audio; audio begins only after user interaction.
+const melody=[659,784,988,784,587,659,784,523,587,659,784,659,494,587,659,494];
+function tone(freq,duration=.12){if(!audio||!musicOn)return;let o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.045,audio.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration+.02);}
+function startMusic(){if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();audio.resume();musicOn=true;ui.music.textContent='♫ Música: encendida';ui.music.setAttribute('aria-label','Silenciar música');if(musicTimer)clearInterval(musicTimer);musicTimer=setInterval(()=>{if(musicOn){tone(melody[musicStep%melody.length],.16);if(musicStep%4===0)tone(melody[(musicStep+4)%melody.length]/2,.2);musicStep++;}},220);}
+function stopMusic(){musicOn=false;if(musicTimer)clearInterval(musicTimer);ui.music.textContent='♫ Música: apagada';ui.music.setAttribute('aria-label','Activar música');}
+ui.music.addEventListener('click',()=>musicOn?stopMusic():startMusic());$('startBtn').addEventListener('click',()=>{started=true;ui.start.classList.add('hidden');if(!musicOn)startMusic();showToast('¡Bienvenida y bienvenido al campus!');});$('restartBtn').addEventListener('click',()=>{reset();started=false;});
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if((e.key==='e'||e.key==='E'||e.key===' ')&&started){if(!ui.dialog.classList.contains('hidden')){if(answered)next();}else openDialog();}});window.addEventListener('keyup',e=>keys[e.key]=false);canvas.addEventListener('pointerdown',()=>{if(started&&ui.dialog.classList.contains('hidden'))openDialog();});
+function loop(t){let dt=Math.min(40,t-last);last=t;move();draw();requestAnimationFrame(loop);}requestAnimationFrame(loop);
+})();
